@@ -22,7 +22,7 @@ html {
 html:not([data-color-scheme]) {
   color-scheme: dark;
 
-  @include dark.base-lime;
+  @include dark.base-yockow;
   @include dark.tokens;
   @include utils.invert-on-dark;
 
@@ -45,12 +45,16 @@ html:not([data-color-scheme]) {
   &[data-theme-color='cyan'] {
     @include dark.base-cyan;
   }
+
+  &[data-theme-color='yockow'] {
+    @include dark.base-yockow;
+  }
 }
 
 [data-color-scheme='light'] {
   color-scheme: light;
 
-  @include light.base-lime;
+  @include light.base-yockow;
   @include light.tokens;
   @include utils.invert-on-light;
 
@@ -72,5 +76,9 @@ html:not([data-color-scheme]) {
 
   &[data-theme-color='cyan'] {
     @include light.base-cyan;
+  }
+
+  &[data-theme-color='yockow'] {
+    @include light.base-yockow;
   }
 }

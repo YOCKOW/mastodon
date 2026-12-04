@@ -75,6 +75,21 @@
   }
 }
 
+@mixin base-yockow {
+  --base-color-bg: var(--color-green-900);
+  --base-color-bg-desktop: var(--color-green-950);
+  --base-color-fg: var(--color-green-100);
+  --base-color-fg-on-accent: var(--color-green-950);
+  --base-color-fg-accent: var(--color-green-500);
+  --base-color-bg-accent: var(--color-green-300);
+  --base-color-danger: var(--color-red-200);
+  --base-highlight-strength: 8%;
+
+  @include utils.high-contrast {
+    --base-color-bg-accent: var(--color-green-200);
+  }
+}
+
 @mixin tokens {
   /* TEXT TOKENS */
 
