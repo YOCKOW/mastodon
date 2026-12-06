@@ -9,6 +9,22 @@ const config = {
     `yarn i18n:extract`,
     'git diff --exit-code app/javascript/mastodon/locales/en.json',
   ],
+  'config/locales/*.yml': (filenames) => {
+    const targetLangs = ['en'];
+    let validators = [];
+    for (const filename of filenames) {
+      const lang = filename
+        .split('/')
+        .pop()
+        .replace(/\.[^.]+$/, '');
+      if (targetLangs.includes(lang)) {
+        validators.push(
+          `bash -c '[[ $(yq ".${lang}.color_theme.yockow" "${filename}") = YOCKOW ]]'`,
+        );
+      }
+    }
+    return validators;
+  },
 };
 
 module.exports = config;
